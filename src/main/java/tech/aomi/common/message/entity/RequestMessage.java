@@ -41,7 +41,7 @@ public class RequestMessage extends AbstractMessage implements java.io.Serializa
         Optional.ofNullable(args.get("charset")).ifPresent(charset -> this.charset = charset);
         Optional.ofNullable(args.get("clientId")).ifPresent(clientId -> this.clientId = urlDecode(clientId));
         Optional.ofNullable(args.get("trk")).ifPresent(trk -> this.trk = urlDecode(trk));
-        Optional.ofNullable(args.get("timestamp")).ifPresent(timestamp -> this.timestamp = urlDecode(timestamp));
+        Optional.ofNullable(args.get("timestamp")).ifPresent(timestamp -> this.timestamp = Long.parseLong(timestamp));
         Optional.ofNullable(args.get("randomString")).ifPresent(randomString -> this.randomString = urlDecode(randomString));
         Optional.ofNullable(args.get("payload")).ifPresent(payload -> this.payload = urlDecode(payload));
         Optional.ofNullable(args.get("signType")).ifPresent(signType -> this.signType = SignType.valueOf(signType));
