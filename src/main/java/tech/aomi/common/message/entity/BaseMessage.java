@@ -8,6 +8,9 @@ import lombok.ToString;
 
 import java.io.Serial;
 
+/**
+ * api 接口统一响应结构体
+ */
 @Getter
 @Setter
 @ToString
