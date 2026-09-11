@@ -46,7 +46,6 @@ public class DefaultMessageService implements MessageService {
     private final PublicKey otherPartyPublicKey;
     private final int otherPartyPublicKeyBlockSize;
 
-    private final DateTimeFormatter timestampFormat;
     private final Charset charset;
     private final SignType signType;
 
@@ -66,7 +65,6 @@ public class DefaultMessageService implements MessageService {
                 base64PrivateKey,
                 base64OtherPartyPublicKey,
                 clientId,
-                "yyyy-MM-dd HH:mm:ss.SSS",
                 "UTF-8",
                 SignType.RSA,
                 messageEncodeDecodeService
@@ -78,7 +76,6 @@ public class DefaultMessageService implements MessageService {
             String base64PrivateKey,
             String base64OtherPartyPublicKey,
             String clientId,
-            String timestampFormat,
             String charset,
             SignType signType,
             MessageEncodeDecodeService messageEncodeDecodeService
@@ -88,7 +85,6 @@ public class DefaultMessageService implements MessageService {
                 base64PrivateKey,
                 base64OtherPartyPublicKey,
                 clientId,
-                timestampFormat,
                 charset,
                 signType,
                 new DefaultKeyService(),
@@ -102,7 +98,6 @@ public class DefaultMessageService implements MessageService {
             String base64PrivateKey,
             String base64OtherPartyPublicKey,
             String clientId,
-            String timestampFormat,
             String charset,
             SignType signType,
             KeyService keyService,
@@ -116,7 +111,6 @@ public class DefaultMessageService implements MessageService {
         this.otherPartyPublicKeyBlockSize = RSAUtils.getBlockSize(this.otherPartyPublicKey);
 
         this.clientId = clientId;
-        this.timestampFormat = DateTimeFormatter.ofPattern(timestampFormat).withZone(ZoneId.systemDefault());
         this.charset = Charset.forName(Optional.ofNullable(charset).orElse("UTF-8"));
         this.signType = Optional.ofNullable(signType).orElse(SignType.RSA);
         this.keyService = keyService;
@@ -125,17 +119,17 @@ public class DefaultMessageService implements MessageService {
 
     @Override
     public String requestId() {
-        return UUID.randomUUID().toString().replaceAll("-", "");
+        return UUID.randomUUID().toString().replace("-", "");
     }
 
     @Override
     public String randomString() {
-        return UUID.randomUUID().toString().replaceAll("-", "");
+        return UUID.randomUUID().toString().replace("-", "");
     }
 
     @Override
-    public String timestamp() {
-        return this.timestampFormat.format(Instant.now());
+    public Long timestamp() {
+        return System.currentTimeMillis();
     }
 
     @Override

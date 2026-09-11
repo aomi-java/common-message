@@ -12,10 +12,9 @@ import java.nio.charset.StandardCharsets;
 @ToString
 public abstract class AbstractMessage {
     /**
-     * 发送请求的时间
-     * 格式: yyyy-MM-dd HH:mm:ss.SSS
+     * 发送请求的时间戳
      */
-    protected String timestamp;
+    protected Long timestamp;
 
     /**
      * 随机字符串

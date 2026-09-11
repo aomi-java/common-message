@@ -26,7 +26,7 @@ public interface MessageService {
     /**
      * 创建一个当前时间戳
      */
-    String timestamp();
+    Long timestamp();
 
     /**
      * 创建默认的charset
