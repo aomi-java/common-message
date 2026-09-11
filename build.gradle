@@ -15,10 +15,10 @@ java {
 }
 
 repositories {
-    mavenCentral()
     maven {
-        url "https://nexus.stelarx.tech/repository/maven-snapshots/"
+        url "https://nexus.stelarx.tech/repository/maven-public/"
     }
+    mavenCentral()
 }
 
 dependencies {
