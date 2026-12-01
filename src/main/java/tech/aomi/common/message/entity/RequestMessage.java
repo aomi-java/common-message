@@ -49,6 +49,12 @@ public class RequestMessage extends AbstractMessage implements java.io.Serializa
     }
 
     private String urlDecode(String value) {
+        // 容器/网关已解码过一次。两次编码的客户端（老 Java/Node SDK）这里仍能看到 %，
+        // 一次编码的客户端是纯 Base64（可能含 + / =，但绝不含 %）。
+        // 纯字母数字时两种编码结果相同，无需区分。
+        if (value == null || value.indexOf('%') < 0) {
+            return value;
+        }
         try {
             return URLDecoder.decode(value, charset());
         } catch (Exception ignored) {

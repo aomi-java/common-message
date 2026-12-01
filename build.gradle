@@ -6,7 +6,7 @@ plugins {
 }
 
 group 'tech.aomi.common'
-version '1.0.3'
+version '1.0.4'
 
 java {
     toolchain {
@@ -32,6 +32,13 @@ dependencies {
 
     compileOnly 'com.alibaba.fastjson2:fastjson2:2.0.47'
 
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.0.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.0.3'
+
+}
+
+test {
+    useJUnitPlatform()
 }
 
 publishing {
