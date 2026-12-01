@@ -6,12 +6,13 @@ plugins {
 }
 
 group 'tech.aomi.common'
-version '1.0.2'
+version '1.0.3'
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(26)
     }
+    withSourcesJar()
 }
 
 repositories {
@@ -24,8 +25,8 @@ repositories {
 dependencies {
     compileOnly "org.slf4j:slf4j-api:1.7.25"
 
-    compileOnly "tools.jackson.core:jackson-core:3.1.5"
-    compileOnly "tools.jackson.core:jackson-databind:3.1.5"
+    compileOnly "tools.jackson.core:jackson-core:3.3.0"
+    compileOnly "tools.jackson.core:jackson-databind:3.3.0"
 
     compileOnly "com.google.code.gson:gson:2.10.1"
 
@@ -35,7 +36,7 @@ dependencies {
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
+        create('mavenJava', MavenPublication) {
             from components.java
             versionMapping {
                 allVariants {
