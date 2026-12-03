@@ -283,13 +283,13 @@ public class DefaultMessageService implements MessageService {
             byte[] sign = Base64.getDecoder().decode(signStr);
             var ok = this.keyService.verify(signData, signType, sign, this.otherPartyPublicKey);
             if (!ok) {
-                throw new MessageVerifyException("报文验证失败");
+                throw new MessageVerifyException("报文签名不匹配");
             }
         } catch (Exception e) {
             if (e instanceof MessageVerifyException) {
                 throw (MessageVerifyException) e;
             }
-            throw new MessageVerifyException("报文验证异常", e);
+            throw new MessageVerifyException("报文验签异常: " + e.getMessage(), e);
         }
     }
 

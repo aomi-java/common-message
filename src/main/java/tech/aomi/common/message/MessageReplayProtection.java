@@ -1,5 +1,7 @@
 package tech.aomi.common.message;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tech.aomi.common.message.entity.RequestMessage;
 import tech.aomi.common.message.exception.MessageVerifyException;
 
@@ -12,6 +14,8 @@ import java.time.Duration;
  * nonce 存储由各服务端通过 {@link ReplayNonceStore} 提供（例如 Redis），客户端不需要。</p>
  */
 public class MessageReplayProtection {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(MessageReplayProtection.class);
 
     private static final Duration DEFAULT_WINDOW = Duration.ofMinutes(5);
     private static final Duration DEFAULT_NONCE_TTL = Duration.ofMinutes(10);
@@ -32,7 +36,10 @@ public class MessageReplayProtection {
 
     public void check(RequestMessage message) {
         Long timestamp = message.getTimestamp();
-        if (timestamp == null || Math.abs(System.currentTimeMillis() - timestamp) > window.toMillis()) {
+        long now = System.currentTimeMillis();
+        if (timestamp == null || Math.abs(now - timestamp) > window.toMillis()) {
+            LOGGER.warn("报文时间戳无效: clientId={}, timestamp={}, now={}, windowMs={}",
+                    message.getClientId(), timestamp, now, window.toMillis());
             throw new MessageVerifyException("请求时间戳无效");
         }
 
@@ -43,10 +50,12 @@ public class MessageReplayProtection {
         String clientId = message.getClientId();
         String randomString = message.getRandomString();
         if (clientId == null || clientId.isBlank() || randomString == null || randomString.isBlank()) {
+            LOGGER.warn("报文 clientId/randomString 缺失: clientId={}, randomString={}", clientId, randomString);
             throw new MessageVerifyException("clientId/randomString 不能为空");
         }
 
         if (!nonceStore.tryAcquire(clientId, randomString, nonceTtl)) {
+            LOGGER.warn("报文重复请求: clientId={}, randomString={}", clientId, randomString);
             throw new MessageVerifyException("重复请求");
         }
     }
